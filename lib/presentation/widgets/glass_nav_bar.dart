@@ -11,7 +11,15 @@ class GlassNavBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final navItems = ['Home', 'About', 'Experience', 'Skills', 'Projects', 'Education', 'Contact'];
+    final navItems = [
+      'Home',
+      'About',
+      'Experience',
+      // 'Skills',
+      'Projects',
+      'Education',
+      'Contact',
+    ];
 
     return ClipRRect(
       borderRadius: BorderRadius.circular(30),

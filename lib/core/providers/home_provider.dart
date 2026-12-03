@@ -6,7 +6,7 @@ class HomeProvider extends ChangeNotifier {
   final GlobalKey heroKey = GlobalKey();
   final GlobalKey aboutKey = GlobalKey();
   final GlobalKey experienceKey = GlobalKey();
-  final GlobalKey skillsKey = GlobalKey();
+  // final GlobalKey skillsKey = GlobalKey();
   final GlobalKey projectsKey = GlobalKey();
   final GlobalKey educationKey = GlobalKey();
   final GlobalKey contactKey = GlobalKey();
@@ -20,9 +20,9 @@ class HomeProvider extends ChangeNotifier {
       case 'About':
         targetKey = aboutKey;
         break;
-      case 'Skills':
-        targetKey = skillsKey;
-        break;
+      // case 'Skills':
+      //   targetKey = skillsKey;
+      //   break;
       case 'Projects':
         targetKey = projectsKey;
         break;

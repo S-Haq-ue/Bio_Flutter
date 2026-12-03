@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../sections/hero_section.dart';
 import '../sections/about_section.dart';
-import '../sections/skills_section.dart';
+// import '../sections/skills_section.dart';
 import '../sections/projects_section.dart';
 import '../sections/experience_section.dart';
 import '../sections/contact_section.dart';
@@ -35,7 +35,15 @@ class HomePage extends StatelessWidget {
               backgroundColor: Theme.of(context).scaffoldBackgroundColor.withValues(alpha: 0.95),
               child: ListView(
                 padding: const EdgeInsets.symmetric(vertical: 40, horizontal: 16),
-                children: ['Home', 'About', 'Experience', 'Skills', 'Projects', 'Education', 'Contact'].map((item) {
+                children: [
+                  'Home',
+                  'About',
+                  'Experience',
+                  // 'Skills',
+                  'Projects',
+                  'Education',
+                  'Contact',
+                ].map((item) {
                   return ListTile(
                     title: Text(
                       item,
@@ -67,7 +75,7 @@ class HomePage extends StatelessWidget {
                 HeroSection(key: homeProvider.heroKey),
                 AboutSection(key: homeProvider.aboutKey),
                 ExperienceSection(key: homeProvider.experienceKey),
-                SkillsSection(key: homeProvider.skillsKey),
+                // SkillsSection(key: homeProvider.skillsKey),
                 ProjectsSection(key: homeProvider.projectsKey),
                 EducationSection(key: homeProvider.educationKey),
                 ContactSection(key: homeProvider.contactKey),
