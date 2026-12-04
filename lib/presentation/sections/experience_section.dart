@@ -2,6 +2,8 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/utils/responsive.dart';
+import '../../data/models/experience.dart';
+import '../widgets/datas.dart';
 
 class ExperienceSection extends StatelessWidget {
   const ExperienceSection({super.key});
@@ -29,7 +31,7 @@ class ExperienceSection extends StatelessWidget {
                   fontWeight: FontWeight.bold,
                   shadows: [
                     Shadow(
-                      color: AppColors.textPrimary.withValues(alpha:0.5),
+                      color: AppColors.textPrimary.withValues(alpha: 0.5),
                       blurRadius: 10,
                     )
                   ],
@@ -42,7 +44,7 @@ class ExperienceSection extends StatelessWidget {
                   fontWeight: FontWeight.bold,
                   shadows: [
                     Shadow(
-                      color: AppColors.primaryAccent.withValues(alpha:0.5),
+                      color: AppColors.primaryAccent.withValues(alpha: 0.5),
                       blurRadius: 10,
                     )
                   ],
@@ -51,35 +53,21 @@ class ExperienceSection extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 64),
-          
+
           // Timeline
           ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 1000),
             child: Column(
-              children: [
-                _buildExperienceRow(
+              children: List.generate(
+                experiences.length,
+                (index) => _buildExperienceRow(
                   context: context,
                   isMobile: isMobile,
-                  company: "Sugee Pvt limited, Mumbai",
-                  duration: "Sep 2020 - July 2023",
-                  role: "UI/UX Designer",
-                  description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis lacus nunc, posuere in justo vulputate, bibendum sodales.",
-                  isActive: false,
-                  isFirst: false,
-                  isLast: false,
+                  experience: experiences[index],
+                  isFirst: index == 0,
+                  isLast: index == experiences.length - 1,
                 ),
-                _buildExperienceRow(
-                  context: context,
-                  isMobile: isMobile,
-                  company: "Cinetstox, Mumbai",
-                  duration: "Sep 2023 - Present",
-                  role: "Lead UX Designer",
-                  description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis lacus nunc, posuere in justo vulputate, bibendum sodales.",
-                  isActive: true, // Making the current/latest one active
-                  isFirst: false,
-                  isLast: true,
-                ),
-              ],
+              ),
             ),
           ),
         ],
@@ -90,48 +78,40 @@ class ExperienceSection extends StatelessWidget {
   Widget _buildExperienceRow({
     required BuildContext context,
     required bool isMobile,
-    required String company,
-    required String duration,
-    required String role,
-    required String description,
-    required bool isActive,
+    required Experience experience,
     required bool isFirst,
     required bool isLast,
   }) {
     if (isMobile) {
       // Mobile Layout: Timeline drawn behind/beside content using Stack to avoid IntrinsicHeight overflows
-      return Padding(
-        padding: const EdgeInsets.only(bottom: 40.0),
-        child: Stack(
-          children: [
-            // Timeline line & nodes
-            Positioned.fill(
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: SizedBox(
-                  width: 50,
-                  child: CustomPaint(
-                    painter: TimelinePainter(
-                      isActive: isActive,
-                      isFirst: isFirst,
-                      isLast: isLast,
-                      isMobile: true,
-                    ),
-                  ),
-                ),
+      return Stack(
+        children: [
+          Positioned(
+            left: 0,
+            top: 0,
+            bottom: 0,
+            width: 50,
+            child: CustomPaint(
+              painter: TimelinePainter(
+                isActive: experience.isCurrent,
+                isFirst: isFirst,
+                isLast: isLast,
+                isMobile: true,
               ),
             ),
-            // Content Row
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const SizedBox(width: 50), // Timeline spacer
-                Expanded(
+          ),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const SizedBox(width: 50), // Timeline spacer
+              Expanded(
+                child: Padding(
+                  padding: EdgeInsets.only(bottom: isLast ? 0.0 : 40.0),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        role,
+                        experience.role,
                         style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                               color: AppColors.textPrimary,
                               fontWeight: FontWeight.bold,
@@ -139,7 +119,7 @@ class ExperienceSection extends StatelessWidget {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        company,
+                        experience.companyWithLocation,
                         style: Theme.of(context).textTheme.titleMedium?.copyWith(
                               color: AppColors.textPrimary,
                               fontWeight: FontWeight.w600,
@@ -147,26 +127,24 @@ class ExperienceSection extends StatelessWidget {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        duration,
+                        experience.duration,
                         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                               color: AppColors.textSecondary,
                             ),
                       ),
                       const SizedBox(height: 12),
-                      Text(
-                        description,
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                              color: AppColors.textSecondary,
-                              height: 1.5,
-                            ),
+                      _buildHighlightsList(
+                        context,
+                        experience.highlights,
+                        isMobile: true,
                       ),
                     ],
                   ),
                 ),
-              ],
-            ),
-          ],
-        ),
+              ),
+            ],
+          ),
+        ],
       );
     }
 
@@ -178,12 +156,16 @@ class ExperienceSection extends StatelessWidget {
           // Left: Company & Duration
           Expanded(
             child: Padding(
-              padding: const EdgeInsets.only(right: 48.0, top: 4.0),
+              padding: EdgeInsets.only(
+                right: 48.0,
+                top: 4.0,
+                bottom: isLast ? 0.0 : 64.0,
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    company,
+                    experience.companyWithLocation,
                     style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                           color: AppColors.textPrimary,
                           fontWeight: FontWeight.bold,
@@ -191,7 +173,7 @@ class ExperienceSection extends StatelessWidget {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    duration,
+                    experience.duration,
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                           color: AppColors.textSecondary,
                         ),
@@ -200,13 +182,13 @@ class ExperienceSection extends StatelessWidget {
               ),
             ),
           ),
-          
+
           // Middle: Timeline Node
           SizedBox(
             width: 80,
             child: CustomPaint(
               painter: TimelinePainter(
-                isActive: isActive,
+                isActive: experience.isCurrent,
                 isFirst: isFirst,
                 isLast: isLast,
                 isMobile: false,
@@ -214,27 +196,28 @@ class ExperienceSection extends StatelessWidget {
             ),
           ),
 
-          // Right: Role & Description
+          // Right: Role & Highlights
           Expanded(
             child: Padding(
-              padding: const EdgeInsets.only(left: 48.0, bottom: 64.0),
+              padding: EdgeInsets.only(
+                left: 48.0,
+                bottom: isLast ? 0.0 : 64.0,
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    role,
+                    experience.role,
                     style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                           color: AppColors.textPrimary,
                           fontWeight: FontWeight.bold,
                         ),
                   ),
                   const SizedBox(height: 12),
-                  Text(
-                    description,
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                          color: AppColors.textSecondary,
-                          height: 1.5,
-                        ),
+                  _buildHighlightsList(
+                    context,
+                    experience.highlights,
+                    isMobile: false,
                   ),
                 ],
               ),
@@ -242,6 +225,51 @@ class ExperienceSection extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+
+  Widget _buildHighlightsList(
+    BuildContext context,
+    List<String> highlights, {
+    required bool isMobile,
+  }) {
+    final textStyle = (isMobile
+            ? Theme.of(context).textTheme.bodyMedium
+            : Theme.of(context).textTheme.titleMedium)
+        ?.copyWith(
+      color: AppColors.textSecondary,
+      height: 1.5,
+    );
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: highlights
+          .map(
+            (item) => Padding(
+              padding: const EdgeInsets.only(bottom: 8.0),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    width: 6,
+                    height: 6,
+                    margin: EdgeInsets.only(
+                      top: isMobile ? 8.0 : 10.0,
+                      right: 12.0,
+                    ),
+                    decoration: const BoxDecoration(
+                      color: AppColors.primaryAccent,
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+                  Expanded(
+                    child: Text(item, style: textStyle),
+                  ),
+                ],
+              ),
+            ),
+          )
+          .toList(),
     );
   }
 }

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/utils/responsive.dart';
 import '../../data/models/project.dart';
-import 'project_image_carousel.dart';
 
 class ProjectShowcaseCard extends StatefulWidget {
   final Project project;
@@ -21,6 +20,7 @@ class ProjectShowcaseCard extends StatefulWidget {
 }
 
 class _ProjectShowcaseCardState extends State<ProjectShowcaseCard> {
+  bool _isImageHovered = false;
   bool _isDetailsButtonHovered = false;
 
   String get _formattedNumber => (widget.projectIndex + 1).toString().padLeft(2, '0');
@@ -72,57 +72,119 @@ class _ProjectShowcaseCardState extends State<ProjectShowcaseCard> {
   }
 
   Widget _buildImageBanner(BuildContext context, bool isMobile) {
-    final bannerHeight = isMobile ? 220.0 : 340.0;
+    final bannerHeight = isMobile ? 320.0 : 440.0;
+    final String? primaryImage = widget.project.imageUrl ??
+        (widget.project.galleryImages.isNotEmpty
+            ? widget.project.galleryImages.first
+            : null);
 
-    return ProjectImageCarousel(
-      images: widget.project.galleryImages,
-      height: bannerHeight,
-      fit: BoxFit.cover,
-      backgroundColor: AppColors.backgroundDark,
-      showGradientOverlay: true,
-      enableHoverZoom: true,
-      onTapImage: widget.onOpenDetails,
-      topOverlay: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          _buildFrostedBadge(
-            context,
-            text: 'PROJECT $_formattedNumber',
-            textColor: AppColors.primaryAccent,
-            borderColor: AppColors.primaryAccent.withValues(alpha: 0.45),
-          ),
-          // MouseRegion(
-          //   cursor: SystemMouseCursors.click,
-          //   child: GestureDetector(
-          //     onTap: widget.onOpenDetails,
-          //     child: _buildFrostedBadge(
-          //       context,
-          //       icon: Icons.visibility_outlined,
-          //       text: 'Click for Details',
-          //       textColor: AppColors.backgroundLight,
-          //       borderColor: Colors.white.withValues(alpha: 0.25),
-          //     ),
-          //   ),
-          // ),
-        ],
-      ),
-      bottomLeadingOverlay: widget.project.highlights.isNotEmpty
-          ? Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: widget.project.highlights
-                  .take(3)
-                  .map(
-                    (highlight) => _buildFrostedBadge(
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      onEnter: (_) => setState(() => _isImageHovered = true),
+      onExit: (_) => setState(() => _isImageHovered = false),
+      child: GestureDetector(
+        onTap: widget.onOpenDetails,
+        child: SizedBox(
+          height: bannerHeight,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              // Project Image
+              AnimatedScale(
+                scale: _isImageHovered ? 1.03 : 1.0,
+                duration: const Duration(milliseconds: 350),
+                curve: Curves.easeOutCubic,
+                child: primaryImage != null
+                    ? Image.asset(
+                        primaryImage,
+                        fit: BoxFit.cover,
+                      )
+                    : Container(
+                        color: AppColors.backgroundDark,
+                        child: const Center(
+                          child: Icon(
+                            Icons.apps_rounded,
+                            size: 56,
+                            color: AppColors.textSecondary,
+                          ),
+                        ),
+                      ),
+              ),
+
+              // Subtle top & bottom gradient scrim for pill readability
+              DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [
+                      Colors.black.withValues(alpha: 0.45),
+                      Colors.transparent,
+                      Colors.black.withValues(alpha: 0.55),
+                    ],
+                    stops: const [0.0, 0.45, 1.0],
+                  ),
+                ),
+              ),
+
+              // Top badges row
+              Positioned(
+                top: 16,
+                left: 16,
+                right: 16,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    _buildFrostedBadge(
                       context,
-                      text: highlight,
-                      textColor: AppColors.backgroundLight,
-                      borderColor: AppColors.primaryAccent.withValues(alpha: 0.35),
+                      text: 'PROJECT $_formattedNumber',
+                      textColor: AppColors.primaryAccent,
+                      borderColor:
+                          AppColors.primaryAccent.withValues(alpha: 0.45),
                     ),
-                  )
-                  .toList(),
-            )
-          : null,
+                    // MouseRegion(
+                    //   cursor: SystemMouseCursors.click,
+                    //   child: GestureDetector(
+                    //     onTap: widget.onOpenDetails,
+                    //     child: _buildFrostedBadge(
+                    //       context,
+                    //       icon: Icons.visibility_outlined,
+                    //       text: 'Click for Details',
+                    //       textColor: AppColors.backgroundLight,
+                    //       borderColor: Colors.white.withValues(alpha: 0.25),
+                    //     ),
+                    //   ),
+                    // ),
+                  ],
+                ),
+              ),
+
+              // Bottom highlight chips
+              if (widget.project.highlights.isNotEmpty)
+                Positioned(
+                  left: 16,
+                  right: 16,
+                  bottom: 16,
+                  child: Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: widget.project.highlights
+                        .map(
+                          (highlight) => _buildFrostedBadge(
+                            context,
+                            text: highlight,
+                            textColor: AppColors.backgroundLight,
+                            borderColor:
+                                AppColors.primaryAccent.withValues(alpha: 0.35),
+                          ),
+                        )
+                        .toList(),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 

@@ -32,7 +32,7 @@ class AboutSection extends StatelessWidget {
                   fontWeight: FontWeight.bold,
                   shadows: [
                     Shadow(
-                      color: AppColors.textPrimary.withValues(alpha:0.5),
+                      color: AppColors.textPrimary.withValues(alpha: 0.5),
                       blurRadius: 10,
                     )
                   ],
@@ -45,7 +45,7 @@ class AboutSection extends StatelessWidget {
                   fontWeight: FontWeight.bold,
                   shadows: [
                     Shadow(
-                      color: AppColors.primaryAccent.withValues(alpha:0.5),
+                      color: AppColors.primaryAccent.withValues(alpha: 0.5),
                       blurRadius: 10,
                     )
                   ],
@@ -67,7 +67,7 @@ class AboutSection extends StatelessWidget {
                     border: Border.all(color: AppColors.glassBorder, width: 1.5),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withValues(alpha:0.05),
+                        color: Colors.black.withValues(alpha: 0.05),
                         blurRadius: 30,
                         spreadRadius: 5,
                       )
@@ -87,12 +87,12 @@ class AboutSection extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
                       decoration: BoxDecoration(
-                        color: AppColors.secondaryAccent.withValues(alpha:0.15),
+                        color: AppColors.secondaryAccent.withValues(alpha: 0.15),
                         borderRadius: BorderRadius.circular(30),
-                        border: Border.all(color: AppColors.secondaryAccent.withValues(alpha:0.5), width: 1.5),
+                        border: Border.all(color: AppColors.secondaryAccent.withValues(alpha: 0.5), width: 1.5),
                       ),
                       child: Text(
-                        "Flutter Developer • 2 Years Experience",
+                        "Software Engineer • 3 Years Experience",
                         style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                               color: AppColors.secondaryAccent,
                               fontWeight: FontWeight.bold,
@@ -103,7 +103,7 @@ class AboutSection extends StatelessWidget {
                     ),
                     const SizedBox(height: 40),
                     Text(
-                      "I am a passionate Flutter Developer dedicated to crafting high-performance, visually stunning mobile and web applications. With a strong focus on clean architecture, modern aesthetics, and seamless user experiences, I strive to build digital products that leave a lasting impression. Let's build something extraordinary.",
+                      "I am a passionate Software Engineer dedicated to building and releasing cross-platform Android, iOS, and web apps. Hands-on background in Bluetooth Low Energy (BLE) hardware integration, GraphQL and REST APIs, clean MVVM/Provider and Bloc architectures, Flutter TTS and SST. Experienced in handling build signing and store deployments across Google Play, App Store Connect, and TestFlight.",
                       style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                             fontSize: isMobile ? 16 : 20,
                             height: 1.8,
@@ -122,17 +122,13 @@ class AboutSection extends StatelessWidget {
                           icon: Icons.north_east_rounded,
                           isPrimary: true,
                           isMobile: isMobile,
-                          onTap: () => context
-                              .read<HomeProvider>()
-                              .scrollToSection('Projects'),
+                          onTap: () => context.read<HomeProvider>().scrollToSection('Projects'),
                         ),
                         _AboutCtaButton(
                           label: "Let's Connect",
                           isPrimary: false,
                           isMobile: isMobile,
-                          onTap: () => context
-                              .read<HomeProvider>()
-                              .scrollToSection('Contact'),
+                          onTap: () => context.read<HomeProvider>().scrollToSection('Contact'),
                         ),
                       ],
                     ),
@@ -140,9 +136,10 @@ class AboutSection extends StatelessWidget {
                 ),
               ),
             ),
-          ).animate()
-           .fade(duration: 1200.ms, curve: Curves.easeOut)
-           .slideY(begin: 0.3, end: 0, duration: 1200.ms, curve: Curves.easeOutCubic),
+          )
+              .animate()
+              .fade(duration: 1200.ms, curve: Curves.easeOut)
+              .slideY(begin: 0.3, end: 0, duration: 1200.ms, curve: Curves.easeOutCubic),
         ],
       ),
     );
@@ -183,9 +180,8 @@ class _AboutCtaButtonState extends State<_AboutCtaButton> {
         ? (_isHovered ? AppColors.textPrimary : AppColors.secondaryAccent)
         : (_isHovered ? AppColors.secondaryAccent : AppColors.glassBorder);
 
-    final Color foregroundColor = widget.isPrimary
-        ? AppColors.backgroundLight
-        : (_isHovered ? AppColors.secondaryAccent : AppColors.textPrimary);
+    final Color foregroundColor =
+        widget.isPrimary ? AppColors.backgroundLight : (_isHovered ? AppColors.secondaryAccent : AppColors.textPrimary);
 
     return MouseRegion(
       cursor: SystemMouseCursors.click,
@@ -196,9 +192,7 @@ class _AboutCtaButtonState extends State<_AboutCtaButton> {
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 200),
           curve: Curves.easeOut,
-          transform: _isHovered
-              ? Matrix4.translationValues(0, -2, 0)
-              : Matrix4.identity(),
+          transform: _isHovered ? Matrix4.translationValues(0, -2, 0) : Matrix4.identity(),
           padding: EdgeInsets.symmetric(
             horizontal: widget.isMobile ? 24 : 28,
             vertical: widget.isMobile ? 14 : 16,
@@ -210,8 +204,7 @@ class _AboutCtaButtonState extends State<_AboutCtaButton> {
             boxShadow: widget.isPrimary
                 ? [
                     BoxShadow(
-                      color: AppColors.secondaryAccent
-                          .withValues(alpha: _isHovered ? 0.28 : 0.16),
+                      color: AppColors.secondaryAccent.withValues(alpha: _isHovered ? 0.28 : 0.16),
                       blurRadius: _isHovered ? 20 : 12,
                       offset: const Offset(0, 6),
                     ),
@@ -240,9 +233,7 @@ class _AboutCtaButtonState extends State<_AboutCtaButton> {
                 Icon(
                   widget.icon,
                   size: widget.isMobile ? 16 : 18,
-                  color: widget.isPrimary
-                      ? AppColors.primaryAccent
-                      : foregroundColor,
+                  color: widget.isPrimary ? AppColors.primaryAccent : foregroundColor,
                 ),
               ],
             ],

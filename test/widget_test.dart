@@ -3,7 +3,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:haq_wt_u_nd_2_know/core/providers/home_provider.dart';
 import 'package:haq_wt_u_nd_2_know/presentation/sections/about_section.dart';
+import 'package:haq_wt_u_nd_2_know/presentation/sections/experience_section.dart';
 import 'package:haq_wt_u_nd_2_know/presentation/sections/projects_section.dart';
+import 'package:haq_wt_u_nd_2_know/presentation/widgets/datas.dart';
 import 'package:haq_wt_u_nd_2_know/presentation/widgets/project_details_sheet.dart';
 import 'package:haq_wt_u_nd_2_know/presentation/widgets/project_image_carousel.dart';
 import 'package:haq_wt_u_nd_2_know/presentation/widgets/project_showcase_card.dart';
@@ -74,56 +76,58 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('PROJECT INDEX (3)'), findsOneWidget);
+    expect(find.text('PROJECT INDEX (${projects.length})'), findsOneWidget);
     expect(find.text('PROJECT 01'), findsOneWidget);
     expect(
       find.descendant(
         of: find.byType(ProjectShowcaseCard),
-        matching: find.text('Hipay Payment Solutions'),
+        matching: find.text(projects.first.title),
       ),
       findsOneWidget,
     );
+    for (final highlight in projects.first.highlights) {
+      expect(
+        find.descendant(
+          of: find.byType(ProjectShowcaseCard),
+          matching: find.text(highlight),
+        ),
+        findsOneWidget,
+      );
+    }
     expect(
       find.descendant(
         of: find.byType(ProjectShowcaseCard),
-        matching: find.text('1/3'),
+        matching: find.byType(ProjectImageCarousel),
       ),
-      findsOneWidget,
+      findsNothing,
     );
-
-    // Swipe carousel in showcase card to second slide.
-    await tester.fling(
-      find.descendant(
-        of: find.byType(ProjectShowcaseCard),
-        matching: find.byType(PageView),
-      ),
-      const Offset(-500, 0),
-      1000,
-    );
-    await tester.pumpAndSettle();
-
     expect(
-      find.descendant(
-        of: find.byType(ProjectShowcaseCard),
-        matching: find.text('2/3'),
-      ),
-      findsOneWidget,
+      tester
+          .getSize(
+            find.descendant(
+              of: find.byType(ProjectShowcaseCard),
+              matching: find.byType(SizedBox),
+            ).first,
+          )
+          .height,
+      440.0,
     );
 
     // Select second project from the left index list.
-    await tester.tap(find.text('I Gold').first);
+    await tester.tap(find.text(projects[1].title).first);
     await tester.pumpAndSettle();
 
     expect(find.text('PROJECT 02'), findsOneWidget);
     expect(
       find.descendant(
         of: find.byType(ProjectShowcaseCard),
-        matching: find.text('I Gold'),
+        matching: find.text(projects[1].title),
       ),
       findsOneWidget,
     );
 
     // Open the project details sheet via the Project Details button.
+    await tester.ensureVisible(find.text('Project Details'));
     await tester.tap(find.text('Project Details'));
     await tester.pumpAndSettle();
 
@@ -137,24 +141,37 @@ void main() {
       ),
       findsOneWidget,
     );
+  });
 
-    // Swipe carousel in details sheet to second slide.
-    await tester.fling(
-      find.descendant(
-        of: find.byType(ProjectDetailsSheet),
-        matching: find.byType(PageView),
-      ),
-      const Offset(-500, 0),
-      1000,
-    );
-    await tester.pumpAndSettle();
+  testWidgets('ExperienceSection renders experience entries from datas.dart', (
+    WidgetTester tester,
+  ) async {
+    for (final viewportSize in const [Size(1400, 1000), Size(390, 844)]) {
+      tester.view.physicalSize = viewportSize;
+      tester.view.devicePixelRatio = 1.0;
 
-    expect(
-      find.descendant(
-        of: find.byType(ProjectDetailsSheet),
-        matching: find.text('2/3'),
-      ),
-      findsOneWidget,
-    );
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: ExperienceSection(),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      for (final experience in experiences) {
+        expect(find.text(experience.role), findsOneWidget);
+        expect(find.text(experience.companyWithLocation), findsOneWidget);
+        expect(find.text(experience.duration), findsOneWidget);
+        for (final highlight in experience.highlights) {
+          expect(find.text(highlight), findsOneWidget);
+        }
+      }
+    }
+
+    tester.view.resetPhysicalSize();
+    tester.view.resetDevicePixelRatio();
   });
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:haq_wt_u_nd_2_know/presentation/widgets/datas.dart';
 import 'package:provider/provider.dart';
 import '../../core/providers/projects_provider.dart';
 import '../../core/theme/app_colors.dart';
@@ -11,78 +12,13 @@ import '../widgets/project_showcase_card.dart';
 class ProjectsSection extends StatelessWidget {
   const ProjectsSection({super.key});
 
-  static const List<Project> _projects = [
-    Project(
-      title: 'Hipay Payment Solutions',
-      category: 'Recharge Application',
-      role: 'Flutter Developer',
-      description: 'A recharge application for Indian and international mobile, D2H, and card recharge.',
-      detailedDescription:
-          'A cross-platform recharge and payment solution built with Flutter, supporting domestic and international mobile top-ups, D2H recharges, and card recharge workflows with real-time notifications.',
-      tools: ['Flutter', 'Dart', 'Provider', 'FCM', 'REST API'],
-      highlights: [
-        'Mobile & D2H Recharge',
-        'International Top-up',
-        'FCM Notifications',
-      ],
-      imageUrl: 'assets/images/public_service.jpeg',
-      images: [
-        'assets/images/public_service.jpeg',
-        'assets/images/hipay.jpeg',
-        'assets/images/public_service.jpeg',
-      ],
-      androidLink: 'https://play.google.com/store/apps/details?id=ae.hipay',
-      iosLink: 'https://apps.apple.com/in/app/hipay-payment-services/id6498886922',
-    ),
-    Project(
-      title: 'I Gold',
-      category: 'Finance Application',
-      role: 'Flutter Developer',
-      description: 'An application providing real-time currency, bullion, and commodity rates.',
-      detailedDescription:
-          'A live bullion and financial rates tracking application built with Flutter and Provider, delivering up-to-date currency exchange, gold/bullion pricing, and commodity market figures.',
-      tools: ['Flutter', 'Dart', 'Provider', 'REST API'],
-      highlights: [
-        'Live Bullion Rates',
-        'Currency Tracking',
-        'Commodity Updates',
-      ],
-      imageUrl: 'assets/images/igold.jpeg',
-      images: [
-        'assets/images/igold.jpeg',
-        'assets/images/igold.jpeg',
-        'assets/images/igold.jpeg',
-      ],
-    ),
-    Project(
-      title: 'Pay In Pay',
-      category: 'Recharge Application',
-      role: 'Flutter Developer',
-      description: 'A recharge application for Indian and international mobile, D2H, and card recharge.',
-      detailedDescription:
-          'A fast, reliable Flutter recharge application for Indian and international mobile, D2H, and prepaid card transactions with push alerts and clean state management.',
-      tools: ['Flutter', 'Dart', 'Provider', 'FCM', 'REST API'],
-      highlights: [
-        'Multi-Operator Recharge',
-        'D2H & Card Services',
-        'Push Alerts',
-      ],
-      imageUrl: 'assets/images/payinpay.jpeg',
-      images: [
-        'assets/images/payinpay.jpeg',
-        'assets/images/payinpay.jpeg',
-        'assets/images/payinpay.jpeg',
-      ],
-    ),
-  ];
-
   @override
   Widget build(BuildContext context) {
     final isMobile = Responsive.isMobile(context);
     final isTablet = Responsive.isTablet(context);
 
     return ChangeNotifierProvider(
-      create: (_) => ProjectsProvider(projects: _projects),
+      create: (_) => ProjectsProvider(projects: projects),
       child: Consumer<ProjectsProvider>(
         builder: (context, provider, _) {
           final filtered = provider.filteredProjects;
@@ -326,36 +262,36 @@ class ProjectsSection extends StatelessWidget {
     );
   }
 
-  Widget _buildViewModeButton(
-    BuildContext context, {
-    required IconData icon,
-    required String tooltip,
-    required bool isSelected,
-    required VoidCallback onTap,
-  }) {
-    return Tooltip(
-      message: tooltip,
-      child: MouseRegion(
-        cursor: SystemMouseCursors.click,
-        child: GestureDetector(
-          onTap: onTap,
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 200),
-            padding: const EdgeInsets.all(8),
-            decoration: BoxDecoration(
-              color: isSelected ? AppColors.secondaryAccent : Colors.transparent,
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Icon(
-              icon,
-              size: 18,
-              color: isSelected ? AppColors.primaryAccent : AppColors.textSecondary,
-            ),
-          ),
-        ),
-      ),
-    );
-  }
+  // Widget _buildViewModeButton(
+  //   BuildContext context, {
+  //   required IconData icon,
+  //   required String tooltip,
+  //   required bool isSelected,
+  //   required VoidCallback onTap,
+  // }) {
+  //   return Tooltip(
+  //     message: tooltip,
+  //     child: MouseRegion(
+  //       cursor: SystemMouseCursors.click,
+  //       child: GestureDetector(
+  //         onTap: onTap,
+  //         child: AnimatedContainer(
+  //           duration: const Duration(milliseconds: 200),
+  //           padding: const EdgeInsets.all(8),
+  //           decoration: BoxDecoration(
+  //             color: isSelected ? AppColors.secondaryAccent : Colors.transparent,
+  //             borderRadius: BorderRadius.circular(10),
+  //           ),
+  //           child: Icon(
+  //             icon,
+  //             size: 18,
+  //             color: isSelected ? AppColors.primaryAccent : AppColors.textSecondary,
+  //           ),
+  //         ),
+  //       ),
+  //     ),
+  //   );
+  // }
 
   Widget _buildGridView(
     BuildContext context,

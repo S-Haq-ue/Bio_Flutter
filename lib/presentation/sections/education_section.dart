@@ -68,7 +68,7 @@ class EducationSection extends StatelessWidget {
                   isMobile: isMobile,
                   degree: "Certified SOC Analyst",
                   institution: "EC Council",
-                  duration: "2025",
+                  duration: "",
                   description: "Exam 312-39",
                 ),
               ],

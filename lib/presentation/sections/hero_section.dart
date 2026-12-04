@@ -13,18 +13,32 @@ class HeroSection extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Text(
-            "Hi, I'm Haq",
-            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                  fontSize: Responsive.isMobile(context) ? 18 : 24,
-                ),
+          RichText(
+            text: TextSpan(
+                text: "Hi, I'm ",
+                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                      fontSize: Responsive.isMobile(context) ? 18 : 24,
+                    ),
+                children: [
+                  TextSpan(
+                    text: "Haq",
+                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                          fontSize: Responsive.isMobile(context) ? 25 : 30,
+                          fontWeight: FontWeight.w900,
+                        ),
+                  )
+                ]),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 24),
           Text(
-            "A Flutter Developer.",
+            "A Software Engineer.",
             style: Theme.of(context).textTheme.displayLarge?.copyWith(
-                  fontSize: Responsive.isMobile(context) ? 40 : Responsive.isTablet(context) ? 52 : 64,
+                  fontSize: Responsive.isMobile(context)
+                      ? 40
+                      : Responsive.isTablet(context)
+                          ? 52
+                          : 64,
                 ),
             textAlign: TextAlign.center,
           ),
