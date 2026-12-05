@@ -43,57 +43,16 @@ class ProjectsSection extends StatelessWidget {
                     _buildEmptyState(context)
                   else if (provider.isGridView)
                     _buildGridView(context, filtered, isMobile)
-                  else if (isMobile)
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        ProjectIndexList(
-                          projects: filtered,
-                          selectedIndex: selectedIndex,
-                          hoveredIndex: provider.hoveredIndex,
-                          onSelect: provider.selectProject,
-                          onHover: provider.setHoveredIndex,
-                          isHorizontal: true,
-                        ),
-                        const SizedBox(height: 20),
-                        ProjectShowcaseCard(
-                          project: selectedProject,
-                          projectIndex: selectedIndex,
-                          onOpenDetails: () => showProjectDetailsSheet(
-                            context,
-                            project: selectedProject,
-                            projectIndex: selectedIndex,
-                          ),
-                        ),
-                      ],
-                    )
                   else
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        SizedBox(
-                          width: isTablet ? 270 : 340,
-                          child: ProjectIndexList(
-                            projects: filtered,
-                            selectedIndex: selectedIndex,
-                            hoveredIndex: provider.hoveredIndex,
-                            onSelect: provider.selectProject,
-                            onHover: provider.setHoveredIndex,
-                          ),
-                        ),
-                        const SizedBox(width: 28),
-                        Expanded(
-                          child: ProjectShowcaseCard(
-                            project: selectedProject,
-                            projectIndex: selectedIndex,
-                            onOpenDetails: () => showProjectDetailsSheet(
-                              context,
-                              project: selectedProject,
-                              projectIndex: selectedIndex,
-                            ),
-                          ),
-                        ),
-                      ],
+                    ProjectIndexList(
+                      projects: filtered,
+                      selectedIndex: selectedIndex,
+                      hoveredIndex: provider.hoveredIndex,
+                      onSelect: provider.selectProject,
+                      onHover: provider.setHoveredIndex,
+                      isHorizontal: isMobile,
+                      indexWidth: isTablet ? 270 : 340,
+                      projectSelected: selectedProject,
                     ),
                 ],
               ),
@@ -110,10 +69,10 @@ class ProjectsSection extends StatelessWidget {
     bool isMobile,
   ) {
     final titleBlock = Column(
-      crossAxisAlignment: isMobile ? CrossAxisAlignment.center : CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Wrap(
-          alignment: isMobile ? WrapAlignment.center : WrapAlignment.start,
+          alignment: WrapAlignment.center,
           children: [
             Text(
               'My ',
@@ -145,8 +104,8 @@ class ProjectsSection extends StatelessWidget {
         ),
         const SizedBox(height: 12),
         Text(
-          'Selected work across mobile recharge platforms and real-time finance apps.',
-          textAlign: isMobile ? TextAlign.center : TextAlign.start,
+          'A curated selection of projects from my work in mobile application development',
+          textAlign: TextAlign.center,
           style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                 color: AppColors.textSecondary,
                 fontSize: isMobile ? 14 : 16,
@@ -251,15 +210,7 @@ class ProjectsSection extends StatelessWidget {
     //   );
     // }
 
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.end,
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Expanded(child: titleBlock),
-        const SizedBox(width: 24),
-        // controlsBlock,
-      ],
-    );
+    return Center(child: titleBlock);
   }
 
   // Widget _buildViewModeButton(

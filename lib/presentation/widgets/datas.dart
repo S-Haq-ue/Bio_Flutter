@@ -80,13 +80,13 @@ List<String> navBarItems = [
 const List<Experience> experiences = [
   Experience(
     role: 'Software Engineer',
-    company: 'Infolitz',
+    company: 'Infolitz Software Pvt Ltd',
     location: 'Kochi, Kerala',
     duration: 'December 2024 – December 2026',
     isCurrent: true,
     highlights: [
       'Built and shipped cross-platform Android and iOS apps in Flutter using a feature-first MVVM structure with Provider & Bloc.',
-      'Integrated Bluetooth Low Energy (BLE) devices using Protocol Buffers and wireless OTA firmware updates (flutter_mcumgr), maintaining stable background connections and device state sync.',
+      'Integrated IoT devices over BLE with stable background connections and OTA firmware updates (flutter_mcumgr), alongside AI-driven voice features including Speech-to-Text (STT) and Text-to-Speech (TTS)',
       'Managed multiple Flutter SDK versions with FVM, reviewed Git pull requests, and published production builds to Google Play Console, App Store Connect, and TestFlight.',
     ],
   ),

@@ -1,9 +1,11 @@
+import 'dart:ui' show PointerDeviceKind;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:haq_wt_u_nd_2_know/core/providers/home_provider.dart';
 import 'package:haq_wt_u_nd_2_know/presentation/sections/about_section.dart';
 import 'package:haq_wt_u_nd_2_know/presentation/sections/experience_section.dart';
+import 'package:haq_wt_u_nd_2_know/presentation/sections/hero_section.dart';
 import 'package:haq_wt_u_nd_2_know/presentation/sections/projects_section.dart';
 import 'package:haq_wt_u_nd_2_know/presentation/widgets/datas.dart';
 import 'package:haq_wt_u_nd_2_know/presentation/widgets/project_details_sheet.dart';
@@ -20,6 +22,68 @@ class _TestHomeProvider extends HomeProvider {
 }
 
 void main() {
+  testWidgets('HeroSection reveals greeting animation on mouse hover', (
+    WidgetTester tester,
+  ) async {
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: HeroSection(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text("Hi, I'm "), findsOneWidget);
+    expect(find.text('Haq'), findsOneWidget);
+    expect(find.text('A Software Engineer.'), findsOneWidget);
+    expect(
+      find.text('Building beautiful, high-performance apps across all platforms.'),
+      findsOneWidget,
+    );
+
+    final gesture = await tester.createGesture(kind: PointerDeviceKind.mouse);
+    await gesture.addPointer(location: Offset.zero);
+    addTearDown(gesture.removePointer);
+
+    // Move mouse over the centered hero text block.
+    await gesture.moveTo(tester.getCenter(find.text('A Software Engineer.')));
+    await tester.pumpAndSettle();
+
+    final pillOpacity = tester.widget<Opacity>(
+      find.ancestor(
+        of: find.text('Nice to meet you'),
+        matching: find.byType(Opacity),
+      ).first,
+    );
+    expect(pillOpacity.opacity, 1.0);
+
+    final handOpacity = tester.widget<Opacity>(
+      find.ancestor(
+        of: find.byIcon(Icons.waving_hand_rounded),
+        matching: find.byType(Opacity),
+      ).first,
+    );
+    expect(handOpacity.opacity, 1.0);
+
+    // Move mouse away from the centered hero text block.
+    await gesture.moveTo(const Offset(10, 10));
+    await tester.pumpAndSettle();
+
+    final pillOpacityAfterExit = tester.widget<Opacity>(
+      find.ancestor(
+        of: find.text('Nice to meet you'),
+        matching: find.byType(Opacity),
+      ).first,
+    );
+    expect(pillOpacityAfterExit.opacity, 0.0);
+  });
+
   testWidgets('AboutSection CTA buttons navigate to Projects and Contact', (
     WidgetTester tester,
   ) async {
@@ -141,6 +205,29 @@ void main() {
       ),
       findsOneWidget,
     );
+  });
+
+  testWidgets('ProjectsSection renders cleanly on mobile without duplicate cards', (
+    WidgetTester tester,
+  ) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: ProjectsSection(),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byType(ProjectShowcaseCard), findsOneWidget);
+    expect(find.text('PROJECT 01'), findsOneWidget);
   });
 
   testWidgets('ExperienceSection renders experience entries from datas.dart', (

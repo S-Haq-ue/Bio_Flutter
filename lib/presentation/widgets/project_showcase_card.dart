@@ -209,14 +209,16 @@ class _ProjectShowcaseCardState extends State<ProjectShowcaseCard> {
             Icon(icon, size: 14, color: AppColors.primaryAccent),
             const SizedBox(width: 6),
           ],
-          Text(
-            text,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: textColor,
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                  letterSpacing: 0.4,
-                ),
+          Flexible(
+            child: Text(
+              text,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: textColor,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    letterSpacing: 0.4,
+                  ),
+            ),
           ),
         ],
       ),

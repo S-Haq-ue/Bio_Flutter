@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:haq_wt_u_nd_2_know/presentation/widgets/project_details_sheet.dart';
+import 'package:haq_wt_u_nd_2_know/presentation/widgets/project_showcase_card.dart';
 import '../../core/theme/app_colors.dart';
 import '../../data/models/project.dart';
 
@@ -9,6 +11,8 @@ class ProjectIndexList extends StatelessWidget {
   final ValueChanged<int> onSelect;
   final ValueChanged<int?> onHover;
   final bool isHorizontal;
+  final double indexWidth;
+  final Project projectSelected;
 
   const ProjectIndexList({
     super.key,
@@ -18,6 +22,8 @@ class ProjectIndexList extends StatelessWidget {
     required this.onSelect,
     required this.onHover,
     this.isHorizontal = false,
+    this.indexWidth = 340,
+    required this.projectSelected,
   });
 
   String _formatIndex(int index) => (index + 1).toString().padLeft(2, '0');
@@ -26,7 +32,7 @@ class ProjectIndexList extends StatelessWidget {
   Widget build(BuildContext context) {
     if (isHorizontal) {
       return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           _buildHeader(context),
           const SizedBox(height: 12),
@@ -42,6 +48,8 @@ class ProjectIndexList extends StatelessWidget {
               ),
             ),
           ),
+          const SizedBox(height: 20),
+          _buildShowcaseCard(context),
         ],
       );
     }
@@ -51,13 +59,40 @@ class ProjectIndexList extends StatelessWidget {
       children: [
         _buildHeader(context),
         const SizedBox(height: 16),
-        ...List.generate(projects.length, (index) {
-          return Padding(
-            padding: EdgeInsets.only(bottom: index == projects.length - 1 ? 0 : 12),
-            child: _buildIndexItem(context, projects[index], index),
-          );
-        }),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SizedBox(
+              width: indexWidth,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: List.generate(projects.length, (index) {
+                  return Padding(
+                    padding: EdgeInsets.only(bottom: index == projects.length - 1 ? 0 : 12),
+                    child: _buildIndexItem(context, projects[index], index),
+                  );
+                }),
+              ),
+            ),
+            const SizedBox(width: 28),
+            Expanded(
+              child: _buildShowcaseCard(context),
+            ),
+          ],
+        ),
       ],
+    );
+  }
+
+  Widget _buildShowcaseCard(BuildContext context) {
+    return ProjectShowcaseCard(
+      project: projectSelected,
+      projectIndex: selectedIndex,
+      onOpenDetails: () => showProjectDetailsSheet(
+        context,
+        project: projectSelected,
+        projectIndex: selectedIndex,
+      ),
     );
   }
 
@@ -124,9 +159,7 @@ class ProjectIndexList extends StatelessWidget {
               Text(
                 _formatIndex(index),
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: isSelected
-                          ? AppColors.primaryAccent
-                          : AppColors.textSecondary,
+                      color: isSelected ? AppColors.primaryAccent : AppColors.textSecondary,
                       fontWeight: FontWeight.w700,
                       fontSize: 13,
                       letterSpacing: 1.0,
@@ -146,9 +179,7 @@ class ProjectIndexList extends StatelessWidget {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                                  color: isSelected
-                                      ? AppColors.backgroundLight
-                                      : AppColors.textPrimary,
+                                  color: isSelected ? AppColors.backgroundLight : AppColors.textPrimary,
                                   fontWeight: FontWeight.w700,
                                   fontSize: 15,
                                 ),
@@ -160,9 +191,8 @@ class ProjectIndexList extends StatelessWidget {
                           height: 6,
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
-                            color: isSelected
-                                ? AppColors.primaryAccent
-                                : AppColors.secondaryAccent.withValues(alpha: 0.6),
+                            color:
+                                isSelected ? AppColors.primaryAccent : AppColors.secondaryAccent.withValues(alpha: 0.6),
                           ),
                         ),
                       ],
