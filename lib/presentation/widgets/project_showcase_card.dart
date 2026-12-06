@@ -226,6 +226,9 @@ class _ProjectShowcaseCardState extends State<ProjectShowcaseCard> {
   }
 
   Widget _buildContentBody(BuildContext context, bool isMobile) {
+    final String? client = widget.project.client?.trim();
+    final bool hasClient = client != null && client.isNotEmpty;
+
     return Padding(
       padding: EdgeInsets.all(isMobile ? 20.0 : 28.0),
       child: Column(
@@ -279,6 +282,17 @@ class _ProjectShowcaseCardState extends State<ProjectShowcaseCard> {
                 ),
             ],
           ),
+          if (hasClient) ...[
+            const SizedBox(height: 6),
+            Text(
+              client,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: AppColors.textPrimary,
+                    fontWeight: FontWeight.w600,
+                    fontSize: isMobile ? 13 : 14,
+                  ),
+            ),
+          ],
           const SizedBox(height: 10),
 
           // Description

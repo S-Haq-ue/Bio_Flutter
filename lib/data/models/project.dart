@@ -2,6 +2,7 @@ class Project {
   final String title;
   final String category;
   final String? role;
+  final String? client;
   final String description;
   final String? detailedDescription;
   final String? imageUrl;
@@ -17,6 +18,7 @@ class Project {
     required this.title,
     required this.category,
     this.role,
+    this.client,
     required this.description,
     this.detailedDescription,
     this.imageUrl,

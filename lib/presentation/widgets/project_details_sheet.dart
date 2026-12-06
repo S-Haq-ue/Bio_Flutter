@@ -189,6 +189,18 @@ class ProjectDetailsSheet extends StatelessWidget {
                               ),
                         ),
                       ],
+                      if (project.client != null &&
+                          project.client!.trim().isNotEmpty) ...[
+                        const SizedBox(height: 4),
+                        Text(
+                          project.client!.trim(),
+                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                color: AppColors.textSecondary,
+                                fontWeight: FontWeight.w600,
+                                fontSize: 14,
+                              ),
+                        ),
+                      ],
                       const SizedBox(height: 16),
 
                       // Overview
